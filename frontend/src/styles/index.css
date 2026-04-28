@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --color-app: 246 239 228;
+    --color-panel: 255 253 248;
+    --color-ink: 31 41 55;
+    --color-muted: 107 114 128;
+    --color-accent: 255 122 89;
+    --color-accent-soft: 255 216 199;
+    --color-sky: 91 124 255;
+    --color-mint: 76 184 157;
+    --color-sun: 246 185 76;
+    --color-rose: 240 110 134;
+    --color-border: 229 231 235;
+    --color-soft: 245 245 244;
+    --color-overlay: 28 25 23;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --color-app: 15 23 42;
+    --color-panel: 30 41 59;
+    --color-ink: 241 245 249;
+    --color-muted: 148 163 184;
+    --color-accent: 251 146 60;
+    --color-accent-soft: 67 56 202;
+    --color-sky: 96 165 250;
+    --color-mint: 52 211 153;
+    --color-sun: 250 204 21;
+    --color-rose: 251 113 133;
+    --color-border: 71 85 105;
+    --color-soft: 51 65 85;
+    --color-overlay: 2 6 23;
+  }
+
+  body {
+    @apply bg-app font-body text-ink antialiased;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--color-muted), 0.35) transparent;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-[28px] border bg-panel shadow-glass;
+    border-color: rgba(var(--color-border), 0.8);
+  }
+
+  .soft-input {
+    @apply w-full rounded-2xl border px-4 py-3 text-ink outline-none transition-all duration-150 focus:border-accent focus:ring-4 focus:ring-accent/10;
+    border-color: rgb(var(--color-border));
+    background-color: rgb(var(--color-panel));
+  }
+
+  .soft-input::placeholder {
+    color: rgba(var(--color-muted), 0.8);
+  }
+
+  .theme-soft {
+    background-color: rgb(var(--color-soft));
+    border-color: rgb(var(--color-border));
+  }
+
+  .theme-muted {
+    color: rgb(var(--color-muted));
+  }
+
+  .theme-border {
+    border-color: rgb(var(--color-border));
+  }
+
+  .theme-overlay {
+    background-color: rgba(var(--color-overlay), 0.35);
+  }
+
+  .primary-button {
+    @apply rounded-2xl px-4 py-3 font-semibold transition-all duration-150 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60;
+    background-color: rgb(var(--color-ink));
+    color: rgb(var(--color-app));
+  }
+
+  .primary-button:hover {
+    background-color: rgb(var(--color-sky));
+    color: white;
+  }
+}
