@@ -20,7 +20,7 @@ const Navbar = ({ user, onLogout }) => {
         <button
           type="button"
           onClick={toggleTheme}
-          className="inline-flex items-center gap-2 rounded-full border border-[rgb(var(--color-border)/0.8)] bg-panel px-4 py-2 text-sm font-medium text-ink transition-all duration-150 hover:-translate-y-0.5"
+          className="secondary-button inline-flex items-center gap-2"
         >
           {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
           {theme === "light" ? "Dark" : "Light"}
@@ -31,7 +31,7 @@ const Navbar = ({ user, onLogout }) => {
         <button
           type="button"
           onClick={onLogout}
-          className="inline-flex items-center gap-2 rounded-full border border-[rgb(var(--color-border)/0.8)] bg-panel px-4 py-2 text-sm font-medium text-ink transition-all duration-150 hover:-translate-y-0.5"
+          className="secondary-button inline-flex items-center gap-2"
         >
           <LogOut size={16} />
           Logout

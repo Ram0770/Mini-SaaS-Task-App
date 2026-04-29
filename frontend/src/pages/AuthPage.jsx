@@ -157,7 +157,7 @@ const AuthPage = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-2xl bg-ink px-4 py-3 font-semibold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-sky disabled:cursor-not-allowed disabled:opacity-60"
+            className="primary-button w-full"
           >
             {submitting ? "Please wait..." : mode === "login" ? "Log in" : "Create account"}
           </button>

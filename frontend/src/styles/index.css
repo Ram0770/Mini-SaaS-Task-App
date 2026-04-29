@@ -90,4 +90,24 @@
     background-color: rgb(var(--color-sky));
     color: white;
   }
+
+  .secondary-button {
+    @apply rounded-full border px-4 py-2 text-sm font-medium transition-all duration-150 hover:-translate-y-0.5;
+    border-color: rgba(var(--color-border), 0.8);
+    background-color: rgb(var(--color-panel));
+    color: rgb(var(--color-ink));
+  }
+
+  .secondary-button:hover {
+    background-color: rgba(var(--color-soft), 0.9);
+  }
+
+  .soft-select {
+    @apply soft-input appearance-none pr-12 font-medium;
+  }
+
+  .soft-select option {
+    background-color: rgb(var(--color-panel));
+    color: rgb(var(--color-ink));
+  }
 }

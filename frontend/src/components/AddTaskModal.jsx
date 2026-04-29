@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Sparkles, X } from "lucide-react";
+import { ChevronDown, Sparkles, X } from "lucide-react";
 
 import useDebouncedValue from "../hooks/useDebouncedValue";
 
@@ -71,15 +71,21 @@ const AddTaskModal = ({ open, onClose, onSubmit, submitting }) => {
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
               <span className="mb-2 block text-sm font-medium text-ink">Priority</span>
-              <select
-                value={priority}
-                onChange={(event) => setPriority(event.target.value)}
-                className="soft-input appearance-none"
-              >
-                <option value="low">Low</option>
-                <option value="medium">Medium</option>
-                <option value="high">High</option>
-              </select>
+              <div className="relative">
+                <select
+                  value={priority}
+                  onChange={(event) => setPriority(event.target.value)}
+                  className="soft-select"
+                >
+                  <option value="low">Low priority</option>
+                  <option value="medium">Medium priority</option>
+                  <option value="high">High priority</option>
+                </select>
+                <ChevronDown
+                  className="theme-muted pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"
+                  size={18}
+                />
+              </div>
             </label>
 
             <label className="block">
@@ -109,7 +115,7 @@ const AddTaskModal = ({ open, onClose, onSubmit, submitting }) => {
           <button
             type="submit"
             disabled={!isValid || submitting}
-            className="w-full rounded-2xl bg-ink px-4 py-3 font-semibold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-sky disabled:cursor-not-allowed disabled:opacity-60"
+            className="primary-button w-full"
           >
             {submitting ? "Creating task..." : "Create task"}
           </button>

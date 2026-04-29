@@ -145,7 +145,7 @@ const DashboardPage = () => {
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="hidden rounded-full border border-[rgb(var(--color-border)/0.8)] bg-panel px-4 py-2 text-sm font-medium text-ink transition-all duration-150 hover:bg-panel/80 sm:block"
+              className="secondary-button hidden sm:block"
             >
               New Task
             </button>
