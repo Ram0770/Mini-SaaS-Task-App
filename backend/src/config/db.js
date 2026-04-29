@@ -9,7 +9,7 @@ const connectDatabase = async () => {
     });
   } catch (error) {
     throw new Error(
-      `Unable to connect to MongoDB at ${mongoUri}. Start MongoDB locally or set MONGODB_URI in backend/.env.`
+      `Unable to connect to MongoDB at ${mongoUri}. ${error.message}`
     );
   }
 
